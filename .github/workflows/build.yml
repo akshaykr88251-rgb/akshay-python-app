@@ -19,8 +19,10 @@ jobs:
           unzip -q commandlinetools-linux-6514223_latest.zip
           yes | ./tools/bin/sdkmanager --sdk_root=$PWD --licenses > /dev/null
           ./tools/bin/sdkmanager --sdk_root=$PWD "platform-tools" "platforms;android-33" "build-tools;33.0.2"
-      - name: APK banao
-        run: buildozer android debug
+            - name: APK banao
+        run: |
+          set -o pipefail
+          buildozer android debug 2>&1 | tail -n 300
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
