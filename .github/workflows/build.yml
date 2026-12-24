@@ -11,6 +11,14 @@ jobs:
           sudo apt update
           sudo apt install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev
           pip3 install --upgrade Cython==0.29.33 buildozer
+      - name: Sahi wala Android tool daalo
+        run: |
+          mkdir -p ~/.buildozer/android/platform/android-sdk
+          cd ~/.buildozer/android/platform/android-sdk
+          wget -q https://dl.google.com/android/repository/commandlinetools-linux-6514223_latest.zip
+          unzip -q commandlinetools-linux-6514223_latest.zip
+          yes | ./tools/bin/sdkmanager --sdk_root=$PWD --licenses > /dev/null
+          ./tools/bin/sdkmanager --sdk_root=$PWD "platform-tools" "platforms;android-33" "build-tools;33.0.2"
       - name: APK banao
         run: buildozer android debug
       - name: Upload APK
